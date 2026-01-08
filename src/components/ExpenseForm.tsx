@@ -4,18 +4,22 @@ import type { Member } from '../types/types';
 
 interface ExpenseFormProps {
   members: Member[];
-  onAddExpense: (description: string, amount: number, paidBy: string) => void;
+  onAddExpense: (description: string, amount: number, paidBy: string, category: string) => void;
 }
+
+// Available categories
+const CATEGORIES = ['Food', 'Travel', 'Entertainment', 'Hotel', 'Shopping', 'Kirkol', 'Other'];
 
 const ExpenseForm: React.FC<ExpenseFormProps> = ({ members, onAddExpense }) => {
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
   const [paidBy, setPaidBy] = useState('');
+  const [category, setCategory] = useState('Food'); // Default category
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!description.trim() || !amount || !paidBy) {
+    if (!description.trim() || !amount || !paidBy || !category) {
       alert('Please fill all fields');
       return;
     }
@@ -26,10 +30,11 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ members, onAddExpense }) => {
       return;
     }
 
-    onAddExpense(description.trim(), amountNum, paidBy);
+    onAddExpense(description.trim(), amountNum, paidBy, category);
     setDescription('');
     setAmount('');
     setPaidBy('');
+    setCategory('Food');
   };
 
   return (
@@ -48,7 +53,7 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ members, onAddExpense }) => {
                   <Form.Label>Description</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="e.g., Dinner, Movie tickets, Groceries"
+                    placeholder="e.g., Dinner at restaurant"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
@@ -69,6 +74,22 @@ const ExpenseForm: React.FC<ExpenseFormProps> = ({ members, onAddExpense }) => {
               </Col>
 
               <Col md={6} className="mb-3">
+                <Form.Group>
+                  <Form.Label>Category</Form.Label>
+                  <Form.Select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                  >
+                    {CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+
+              <Col md={12} className="mb-3">
                 <Form.Group>
                   <Form.Label>Paid By</Form.Label>
                   <Form.Select

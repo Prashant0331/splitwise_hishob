@@ -23,6 +23,34 @@ const ExpenseList: React.FC<ExpenseListProps> = ({ expenses, members, onDeleteEx
     });
   };
 
+  // Category badge colors
+  const getCategoryColor = (category: string): string => {
+    const colors: { [key: string]: string } = {
+      Food: 'success',
+      Travel: 'info',
+      Entertainment: 'warning',
+      Shopping: 'danger',      
+      Hotel: 'primary',
+      Kirkol: 'secondary',
+      Other: 'dark',
+    };
+    return colors[category] || 'primary';
+  };
+
+  // Category emoji
+  const getCategoryEmoji = (category: string): string => {
+    const emojis: { [key: string]: string } = {
+      Food: '🍽️',
+      Travel: '✈️',
+      Entertainment: '🎬',
+      Shopping: '🛍️',
+      Hotel: '🏨',
+      Kirkol: '📄',
+      Other: '📦',
+    };
+    return emojis[category] || '💰';
+  };
+
   const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
 
   return (
@@ -45,12 +73,19 @@ const ExpenseList: React.FC<ExpenseListProps> = ({ expenses, members, onDeleteEx
               >
                 <div className="flex-grow-1">
                   <div className="d-flex justify-content-between align-items-center mb-1">
-                    <h6 className="mb-0">{expense.description}</h6>
+                    <h6 className="mb-0">
+                      {getCategoryEmoji(expense.category)} {expense.description}
+                    </h6>
                     <Badge bg="success">₹{expense.amount.toFixed(2)}</Badge>
                   </div>
-                  <small className="text-muted">
-                    Paid by <strong>{getMemberName(expense.paidBy)}</strong> • {formatDate(expense.date)}
-                  </small>
+                  <div className="d-flex gap-2 align-items-center">
+                    <small className="text-muted">
+                      Paid by <strong>{getMemberName(expense.paidBy)}</strong> • {formatDate(expense.date)}
+                    </small>
+                    <Badge bg={getCategoryColor(expense.category)} pill>
+                      {expense.category}
+                    </Badge>
+                  </div>
                 </div>
                 <Button
                   variant="outline-danger"

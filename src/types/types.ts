@@ -7,18 +7,25 @@ export interface Expense {
   id: string;
   description: string;
   amount: number;
-  paidBy: string; // Member ID who paid
+  paidBy: string;
+  category: string;
   date: string;
 }
 
 export interface Balance {
   memberId: string;
   memberName: string;
-  balance: number; // Positive = owed to them, Negative = they owe
+  balance: number;
 }
 
 export interface Settlement {
-  from: string;     // Member name
-  to: string;       // Member name
+  from: string;
+  to: string;
   amount: number;
+}
+
+export interface CategorySummary {
+  category: string;
+  total: number;
+  percentage: number;
 }
